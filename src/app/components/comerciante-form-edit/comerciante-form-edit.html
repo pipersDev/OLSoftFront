@@ -1,0 +1,68 @@
+
+<div class="card shadow-sm">
+    <div class="card-header bg-primary text-white">
+        <h5 class="mb-0">Datos Generales</h5>
+    </div>
+    <div class="card-body">
+        <form (submit)="onSubmit($event)">
+
+            <div class="row">
+                <div class="col">
+                    <label for="name" class="form-label">Razón Social *</label>
+                    <input type="text" id="name" class="form-control"  [formField]="merchantFormUPD.name">
+                    @if (merchantFormUPD.name().touched() && merchantFormUPD.name().invalid()) {
+                    <ul class="error-list">
+                        @for (error of merchantFormUPD.name().errors(); track error) {
+                        <li>{{ error.message }}</li>
+                        }
+                    </ul>
+                    }
+                </div>
+                <div class="col">
+                    <label for="email" class="form-label">Correo electrónico</label>
+                    <input type="email" id="email" class="form-control" [formField]="merchantFormUPD.email">
+                    @if (merchantFormUPD.email().touched() && merchantFormUPD.email().invalid()) {
+                    <ul class="error-list">
+                        @for (error of merchantFormUPD.email().errors(); track error) {
+                        <li>{{ error.message }}</li>
+                        }
+                    </ul>
+                    }
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col">
+                    <label for="municipality" class="form-label">municipio *</label>
+                    <select id="municipality" class="form-select" [formField]="merchantFormUPD.municipality">
+                        <option value="">Seleccione...</option>
+                        <option value="Amazonas">Amazonas</option>
+                        <option value="Antioquia">Antioquia</option>
+                        <option value="Valle del Cauca">Valle del Cauca</option>
+                    </select>
+                </div>
+                <div class="col">
+                    <label for="recordDate" class="form-label">Fecha de registro *</label>
+                    <input type="date" id="recordDate" class="form-control" [formField]="merchantFormUPD.recordDate">
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col">
+                    <label for="phone" class="form-label">Teléfono</label>
+                    <input type="tel" id="phone" class="form-control" [formField]="merchantFormUPD.phone">
+                </div>
+                <div class="col form-check mb-3">
+                    <input type="checkbox" id="poseeEstablecimientos" class="form-check-input">
+                    <label for="poseeEstablecimientos" class="form-check-label">Posee establecimientos?</label>
+                </div>
+            </div>
+
+        <div class="row mb-3 mt-3">
+            <div class="d-flex justify-content-around">
+                <button type="submit" [disabled]="merchantFormUPD().invalid()" class="btn btn-success">Actualizar</button>
+            </div>
+        </div>
+        </form>
+    </div>
+</div>

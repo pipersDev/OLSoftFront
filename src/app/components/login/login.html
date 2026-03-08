@@ -1,0 +1,22 @@
+<div class="login-container">
+  <h2>Debes iniciar sesión para acceder a la plataforma</h2>
+
+  <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+    <label>Email</label>
+    <input type="email" formControlName="email" />
+    <div class="error-message" *ngIf="loginForm.get('email')?.invalid && loginForm.get('email')?.touched">
+      Correo inválido
+    </div>
+
+    <label>Contraseña</label>
+    <input type="password" formControlName="password" />
+
+    <label>
+      <input type="checkbox" formControlName="terms" />
+      Acepto términos y condiciones
+    </label>
+
+    <button type="submit" [disabled]="loginForm.invalid" class="btn-login">Iniciar sesión</button>
+  </form>
+</div>
+

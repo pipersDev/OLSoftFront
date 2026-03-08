@@ -1,0 +1,24 @@
+<nav class="navbar">
+  <!-- Logo -->
+  <div class="navbar-logo">
+    <span>OL Software & Development</span>
+  </div>
+
+  <!-- Menú -->
+   @if (user !== null && user !== undefined) {
+     <ul class="navbar-menu">
+       @for (item of menuItems; track item.route) {
+         <li>
+           <a [routerLink]="item.route">{{ item.label }}</a>
+         </li>
+       }
+     </ul>
+   
+     <!-- Perfil -->
+     <div class="navbar-profile">
+       <span>Bienvenido! {{ user.name }} {{ user.role }}</span>
+     </div>
+   }
+</nav>
+
+

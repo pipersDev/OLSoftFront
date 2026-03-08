@@ -1,0 +1,52 @@
+<div class="container mt-3">
+
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th scope="col">#</th>
+                <th scope="col">Nombre o Razón Social</th>
+                <th scope="col">Teléfono</th>
+                <th scope="col">Correo Electronico</th>
+                <th scope="col">Fecha Registro</th>
+                <!-- <th scope="col">Cantidad de Establecimientos</th> -->
+                <th scope="col">Estado</th>
+                <th scope="col">Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            @for (merchant of merchantList$ | async; track merchant.merchantId) {
+            <tr>
+                <th scope="row">{{ merchant.merchantId }}</th>
+                <td>
+                    {{ merchant.name }}
+                </td>
+                <td>{{ merchant.phone }}</td>
+                <td>{{ merchant.email }}</td>
+                <td>{{ merchant.recordDate | date: 'shortDate' }}</td>
+                <td>
+                    @if (merchant.state === "Activo") {
+                        <button  class="btn btn-outline-success btn-sm badge-success" ngbAutofocus >{{ merchant.state }}</button>
+                    } @else {
+                        <button class="btn btn-outline-danger btn-sm badge-danger">{{ merchant.state }}</button>
+                    }
+                </td>
+                <td>
+                    <button  class="btn" (click)="updateMerchant(merchant)"><i class="bi bi-pencil"></i></button>
+                    <button  class="btn" (click)="deleteMerchant(merchant)"><i class="bi bi-trash3"></i></button>
+                </td>
+            </tr>
+            }
+        </tbody>
+    </table>
+
+    <div class="d-flex justify-content-between p-2">
+        <ngb-pagination [collectionSize]="collectionSize" [(page)]="page" [pageSize]="pageSize" (pageChange)="refreshMerchants()">
+        </ngb-pagination>
+
+        <select class="form-select" style="width: auto" [(ngModel)]="pageSize" (ngModelChange)="refreshMerchants()">
+            <option [ngValue]="5">5</option>
+            <option [ngValue]="10">10</option>
+            <option [ngValue]="15">15</option>
+        </select>
+    </div>
+</div>
